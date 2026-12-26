@@ -67,9 +67,7 @@ public struct VSP : ISP
         get
         {
             if (!Succeed())
-                return Fault.Message ??
-                    Fault.Exception?.Message ??
-                    "Operation Faulted";
+                return Fault.Exception?.Message ?? "Operation Faulted";
 
             return "Successfully Executed";
         }

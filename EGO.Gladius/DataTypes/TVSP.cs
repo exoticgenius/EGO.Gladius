@@ -107,9 +107,7 @@ public struct TVSP : ITSP<TVSP, VSP>, ISPRDescendable<VSP>
         get
         {
             if (!Succeed())
-                return Fault.Message ??
-                    Fault.Exception?.Message ??
-                    "Operation Faulted";
+                return Fault.Exception?.Message ?? "Operation Faulted";
 
             return "Successfully Executed";
         }
