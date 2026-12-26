@@ -12,29 +12,15 @@ public struct SPF
 
     public object[]? Parameters { get; }
 
-    public Exception? Exception { get; }
-
-    public string? Message { get; }
+    public Exception Exception { get; }
     #endregion ' props '
 
     #region ' ctors '
-    public SPF() : this(default, default, default, default) { }
-    public SPF(MethodInfo capturedContext) : this(capturedContext, default, default, default) { }
-    public SPF(object[] parameters) : this(default, parameters, default, default) { }
-    public SPF(Exception exception) : this(default, default, exception, default) { }
-    public SPF(string message) : this(default, default, default, message) { }
-    public SPF(Exception exception, string message) : this(default, default, exception, message) { }
-    public SPF(object[] parameters, Exception exception) : this(default, parameters, exception, default) { }
-    public SPF(object[] parameters, Exception exception, string message) : this(default, parameters, exception, message) { }
-    public SPF(object[] parameters, string message) : this(default, parameters, default, message) { }
-    public SPF(MethodInfo capturedContext, object[] parameters) : this(capturedContext, parameters, default, default) { }
-    public SPF(MethodInfo capturedContext, Exception exception) : this(capturedContext, default, exception, default) { }
-    public SPF(MethodInfo capturedContext, string message) : this(capturedContext, default, default, message) { }
-    public SPF(MethodInfo capturedContext, Exception exception, string message) : this(capturedContext, default, exception, message) { }
-    public SPF(MethodInfo capturedContext, object[] parameters, Exception exception) : this(capturedContext, parameters, exception, default) { }
-    public SPF(MethodInfo capturedContext, object[] parameters, string message) : this(capturedContext, parameters, default, message) { }
+    public SPF(Exception exception) : this(default, default, exception) { }
+    public SPF(object[] parameters, Exception exception) : this(default, parameters, exception) { }
+    public SPF(MethodInfo capturedContext, Exception exception) : this(capturedContext, default, exception) { }
 
-    public SPF(MethodInfo? capturedContext, object[]? parameters, Exception? exception, string? message)
+    public SPF(MethodInfo? capturedContext, object[]? parameters, Exception exception)
     {
         CapturedContext = capturedContext is not null ?
             new LinkedList<MethodInfo>([capturedContext]) :
@@ -42,57 +28,36 @@ public struct SPF
 
         Parameters = parameters;
         Exception = exception;
-        Message = message;
     }
     #endregion ' ctors '
 
     #region ' generators '
-    public static SPF Gen() => new();
-    public static SPF Gen(MethodInfo capturedContext) => new(capturedContext);
-    public static SPF Gen(object[] parameters) => new(parameters);
+    public static SPF Gen(string message) => new(new Exception(message));
     public static SPF Gen(Exception exception) => new(exception);
-    public static SPF Gen(string message) => new(new SPFST(GenerateStackTrace()), message);
-    public static SPF Gen(Exception exception, string message) => new(exception, message);
     public static SPF Gen(object[] parameters, Exception exception) => new(parameters, exception);
-    public static SPF Gen(object[] parameters, string message) => new(parameters, message);
-    public static SPF Gen(object[] parameters, Exception exception, string message) => new(parameters, exception, message);
-    public static SPF Gen(MethodInfo capturedContext, object[] parameters) => new(capturedContext, parameters);
     public static SPF Gen(MethodInfo capturedContext, Exception exception) => new(capturedContext, exception);
-    public static SPF Gen(MethodInfo capturedContext, string message) => new(capturedContext, message);
-    public static SPF Gen(MethodInfo capturedContext, Exception exception, string message) => new(capturedContext, exception, message);
     public static SPF Gen(MethodInfo capturedContext, object[] parameters, Exception exception) => new(capturedContext, parameters, exception);
-    public static SPF Gen(MethodInfo capturedContext, object[] parameters, string message) => new(capturedContext, parameters, message);
-    public static SPF Gen(MethodInfo capturedContext, object[] parameters, Exception exception, string message) => new(capturedContext, parameters, exception, message);
     #endregion ' generators '
 
+    //private static string GenerateStackTrace()
+    //{
+    //    StackFrame[]? frames = new StackTrace(WithFile).GetFrames();
+    //    StringBuilder sb = new();
 
-    private static bool WithFile;
+    //    foreach (StackFrame frame in frames ?? [])
+    //    {
+    //        string? source = frame.GetFileName();
 
-    public static void IncludeFileInfo() =>
-        Interlocked.Exchange(ref WithFile, true);
+    //        if (source is null) continue;
 
-    public static void ExcludeFileInfo() =>
-        Interlocked.Exchange(ref WithFile, false);
+    //        sb.AppendLine(string.Format(
+    //            "at {0} line: {1}",
+    //            source,
+    //            frame.GetFileLineNumber()));
+    //    }
 
-    private static string GenerateStackTrace()
-    {
-        StackFrame[]? frames = new StackTrace(WithFile).GetFrames();
-        StringBuilder sb = new();
-
-        foreach (StackFrame frame in frames ?? [])
-        {
-            string? source = frame.GetFileName();
-
-            if (source is null) continue;
-
-            sb.AppendLine(string.Format(
-                "at {0} line: {1}",
-                source,
-                frame.GetFileLineNumber()));
-        }
-
-        return sb.ToString();
-    }
+    //    return sb.ToString();
+    //}
 
     public void Throw() => throw new SPFE(this);
     public SPFE GenSPFE() => new(this);

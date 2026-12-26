@@ -27,7 +27,6 @@ class Program
 		}
 
 		//args = Directory.GetFiles("/home/ego/Work/Source/ExoticGenius/EGO.Gladius/EGO.Gladius/EGO.Gladius.Experiments/bin/Debug/net10.0", "*.dll");
-		//args = Directory.GetFiles("/home/ego/Work/Source/WorkRepos/Sepas/BNPL_Api/BNPL/BNPL.API/bin/Debug/net10.0", "*.dll");
 
 		if (args.Length == 0)
 			return;

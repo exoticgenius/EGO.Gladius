@@ -20,7 +20,7 @@ public class Program
         }
         else
         {
-            Console.WriteLine(r.Fault.Message ?? r.Fault.Exception.Message);
+            Console.WriteLine(r.Fault.Exception.Message);
         }
 
         Console.ReadLine();

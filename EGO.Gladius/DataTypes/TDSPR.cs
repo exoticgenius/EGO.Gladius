@@ -271,9 +271,7 @@ public struct TDSPR<T> : ITSP<TDSPR<T>, DSPR<T>, T>, IDSP<TDSPR<T>, TSPR<T>, T>,
         get
         {
             if (!Succeed(out T? val))
-                return Fault.Message ??
-                    Fault.Exception?.Message ??
-                    "Result Faulted";
+                return Fault.Exception?.Message ?? "Operation Faulted";
 
             return val;
         }

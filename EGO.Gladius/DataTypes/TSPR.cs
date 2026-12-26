@@ -173,9 +173,7 @@ public struct TSPR<T> : ITSP<TSPR<T>, SPR<T>, T>, ISPRDescendable<SPR<T>>, ISPRV
         get
         {
             if (!Succeed(out T? val))
-                return Fault.Message ??
-                    Fault.Exception?.Message ??
-                    "Result Faulted";
+                return Fault.Exception?.Message ?? "Operation Faulted";
 
             return val;
         }

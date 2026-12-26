@@ -205,9 +205,7 @@ public struct SPR : ISP
         get
         {
             if (!Succeed())
-                return Fault.Message ??
-                    Fault.Exception?.Message ??
-                    "Operation Faulted";
+                return Fault.Exception?.Message ?? "Operation Faulted";
 
             return "Successfully Executed";
         }
@@ -339,9 +337,7 @@ public struct SPR<T> : ISP<T>, ISPRDescendable<T>, ISPRVoidable<VSP>
         get
         {
             if (!Succeed(out T? val))
-                return Fault.Message ??
-                    Fault.Exception?.Message ??
-                    "Result Faulted";
+                return Fault.Exception?.Message ?? "Operation Faulted";
 
             return val;
         }

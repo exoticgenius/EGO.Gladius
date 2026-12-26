@@ -4,7 +4,7 @@ public class SPFE : Exception
 {
     public SPF Fault { get; }
 
-    public SPFE(SPF fault) : base(fault.Message)
+    public SPFE(SPF fault) : base(fault.Exception.Message)
     {
         Fault = fault;
     }
